@@ -1,9 +1,9 @@
-"""按并发上限执行批任务，并隔离单项失败。"""
+"""任务 02：按并发上限执行批任务，并隔离单项失败。"""
 
 import asyncio
 from collections.abc import Awaitable, Callable
 
-from ai_engineering_phase_01.batch import Batch, ItemResult, ItemStatus
+from ai_engineering_phase_01.task_01_domain import Batch, ItemResult, ItemStatus
 
 # Callable 描述“可调用对象”；handler 被调用后返回一个 Awaitable[str]。
 # 这能让普通函数、对象实现的 __call__ 等形式都作为处理器传入。

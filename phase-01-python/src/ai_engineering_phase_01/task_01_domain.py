@@ -1,4 +1,4 @@
-"""异步批处理器的领域类型。"""
+"""任务 01：异步批处理器的领域类型。"""
 
 from dataclasses import dataclass
 from enum import StrEnum
@@ -31,6 +31,7 @@ class Batch:
         if not self.items:
             raise ValueError("batch must contain at least one item")
 
+        # item_id 是结果关联输入的唯一依据，领域层必须阻止同一批次出现歧义。
         item_ids = [item.item_id for item in self.items]
         if len(item_ids) != len(set(item_ids)):
             raise ValueError("item_id values must be unique within a batch")
@@ -56,6 +57,7 @@ class ItemResult:
         if not self.item_id.strip():
             raise ValueError("item_id must not be empty")
 
+        # 状态和值组成一个整体不变量，避免出现“既成功又有错误”等非法中间状态。
         if self.status is ItemStatus.SUCCEEDED:
             if self.value is None or self.error is not None:
                 raise ValueError("succeeded result requires value and forbids error")

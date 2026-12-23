@@ -15,6 +15,16 @@
 
 实现一个异步批处理核心库和最小 API：提交批处理任务、限制并发、处理单项超时与取消，并返回逐项结果。不接入 LLM。后台状态查询和流式进度留到确有长任务需求的后续阶段。
 
+文件名与学习任务编号保持一致，方便按顺序阅读实现和测试：
+
+| 学习任务 | 实现文件 | 测试文件 |
+| --- | --- | --- |
+| 任务 01：需求契约与领域模型 | `task_01_domain.py` | `test_task_01_domain.py` |
+| 任务 02：异步执行与并发控制 | `task_02_async_processor.py` | `test_task_02_async_processor.py` |
+| 任务 03：Pydantic 与 FastAPI 边界 | `task_03_fastapi_boundary.py` | `test_task_03_fastapi_boundary.py` |
+
+`main.py` 是应用启动入口，不绑定单个学习任务，因此不增加任务编号。
+
 ### 任务 01：需求契约与领域模型
 
 本步只定义任务输入、状态和结果，不实现调度器或 HTTP API。

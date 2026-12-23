@@ -1,68 +1,12 @@
+import asyncio
+
 import pytest
 
-from ai_engineering_phase_01.batch import Batch, ItemResult, ItemStatus, WorkItem
-from ai_engineering_phase_01.processor import AsyncBatchProcessor
-
-
-def test_valid_batch_and_success_result() -> None:
-    batch = Batch("batch-1", (WorkItem("item-1", "hello"),))
-    result = ItemResult("item-1", ItemStatus.SUCCEEDED, value="HELLO")
-
-    assert batch.batch_id == "batch-1"
-    assert result.value == "HELLO"
-
-
-@pytest.mark.parametrize(
-    ("item_id", "payload"),
-    [("", "payload"), ("   ", "payload"), ("item-1", ""), ("item-1", "  ")],
-)
-def test_work_item_rejects_empty_fields(item_id: str, payload: str) -> None:
-    with pytest.raises(ValueError):
-        WorkItem(item_id, payload)
-
-
-def test_batch_rejects_empty_id_and_empty_items() -> None:
-    with pytest.raises(ValueError, match="batch_id"):
-        Batch(" ", (WorkItem("item-1", "payload"),))
-
-    with pytest.raises(ValueError, match="at least one"):
-        Batch("batch-1", ())
-
-
-def test_batch_rejects_duplicate_item_ids() -> None:
-    with pytest.raises(ValueError, match="unique"):
-        Batch("batch-1", (WorkItem("same", "one"), WorkItem("same", "two")))
-
-
-def test_failed_result_requires_only_error() -> None:
-    assert ItemResult("item-1", ItemStatus.FAILED, error="timeout").error == "timeout"
-
-    with pytest.raises(ValueError, match="requires error"):
-        ItemResult("item-1", ItemStatus.FAILED)
-
-    with pytest.raises(ValueError, match="forbids value"):
-        ItemResult("item-1", ItemStatus.FAILED, value="unexpected", error="timeout")
-
-
-@pytest.mark.parametrize("status", [ItemStatus.PENDING, ItemStatus.CANCELLED])
-def test_pending_and_cancelled_results_carry_no_outcome(status: ItemStatus) -> None:
-    assert ItemResult("item-1", status).status is status
-
-    with pytest.raises(ValueError, match="cannot carry"):
-        ItemResult("item-1", status, value="unexpected")
-
-
-def test_success_result_requires_value_and_forbids_error() -> None:
-    with pytest.raises(ValueError, match="requires value"):
-        ItemResult("item-1", ItemStatus.SUCCEEDED)
-
-    with pytest.raises(ValueError, match="forbids error"):
-        ItemResult("item-1", ItemStatus.SUCCEEDED, value="done", error="unexpected")
+from ai_engineering_phase_01.task_01_domain import Batch, ItemResult, ItemStatus, WorkItem
+from ai_engineering_phase_01.task_02_async_processor import AsyncBatchProcessor
 
 
 def test_processor_limits_concurrency_and_preserves_input_order() -> None:
-    import asyncio
-
     async def scenario() -> tuple[ItemResult, ...]:
         active = 0
         peak_active = 0
@@ -91,8 +35,6 @@ def test_processor_limits_concurrency_and_preserves_input_order() -> None:
 
 
 def test_processor_isolates_item_failure() -> None:
-    import asyncio
-
     async def handler(payload: str) -> str:
         if payload == "bad":
             raise RuntimeError("handler failed")
@@ -107,8 +49,6 @@ def test_processor_isolates_item_failure() -> None:
 
 
 def test_processor_marks_timed_out_items_as_failed() -> None:
-    import asyncio
-
     async def handler(payload: str) -> str:
         await asyncio.sleep(0.05)
         return payload
@@ -123,8 +63,6 @@ def test_processor_marks_timed_out_items_as_failed() -> None:
 
 
 def test_cancelling_batch_propagates_and_cleans_up_workers() -> None:
-    import asyncio
-
     async def scenario() -> None:
         started = asyncio.Event()
         cleaned_up = asyncio.Event()

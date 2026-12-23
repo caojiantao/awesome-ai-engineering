@@ -3,7 +3,7 @@ import asyncio
 import httpx
 import pytest
 
-from ai_engineering_phase_01.api import create_app
+from ai_engineering_phase_01.task_03_fastapi_boundary import create_app
 
 
 async def uppercase_handler(payload: str) -> str:

@@ -1,12 +1,12 @@
-"""异步批处理器的 FastAPI 接口层。"""
+"""任务 03：异步批处理器的 FastAPI 接口层。"""
 
 from typing import Annotated
 
 from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ai_engineering_phase_01.batch import Batch, ItemStatus, WorkItem
-from ai_engineering_phase_01.processor import AsyncBatchProcessor, ItemHandler
+from ai_engineering_phase_01.task_01_domain import Batch, ItemStatus, WorkItem
+from ai_engineering_phase_01.task_02_async_processor import AsyncBatchProcessor, ItemHandler
 
 
 class WorkItemRequest(BaseModel):
@@ -77,6 +77,7 @@ def create_app(
                 WorkItem(item_id=item.item_id, payload=item.payload) for item in request.items
             ),
         )
+        # 路由只负责 DTO 与领域对象转换；并发、超时和失败隔离仍由核心处理器负责。
         results = await processor.run(batch)
         return BatchResponse(
             batch_id=batch.batch_id,
