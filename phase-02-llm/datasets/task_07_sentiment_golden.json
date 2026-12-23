@@ -1,0 +1,21 @@
+{
+  "name": "sentiment-baseline",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "positive-001",
+      "input": "这个产品非常好用，体验超出预期。",
+      "expected": "positive"
+    },
+    {
+      "id": "negative-001",
+      "input": "连续失败三次，我对这项服务很失望。",
+      "expected": "negative"
+    },
+    {
+      "id": "neutral-001",
+      "input": "会议调整到星期五下午三点。",
+      "expected": "neutral"
+    }
+  ]
+}
