@@ -122,13 +122,7 @@
 - 使用 Runnable config 传递 tracing 配置，通过 `abatch` 获得有并发上限的批处理能力。
 - 只引入 `langchain-core`，当前不需要 `langchain-openai` 或完整 `langchain` 包。
 
-| 对比维度 | 原生实现 | LangChain 实现 |
-| --- | --- | --- |
-| 协议透明度 | 请求、schema 和异常路径完全显式 | 本任务仍复用原生客户端，保持透明 |
-| 编排 | 直接调用 Python 方法 | Runnable 可用 `|` 组合，并统一支持 invoke/batch/config |
-| 可观测性 | 需要自行传递 trace 上下文 | Runnable config 和 callbacks 提供统一扩展点 |
-| 依赖成本 | 依赖少、控制精确 | 引入框架及其传递依赖，需要关注版本变化 |
-| 锁定风险 | 业务接口完全自有 | 若业务层直接依赖大量 Runnable 类型，迁移成本会上升 |
+原生实现与 LangChain 在协议透明度、编排、可观测性、依赖成本和锁定风险方面的完整对比，见 [学习总结](docs/learning-summary.md)。
 
 **本步验收：** LCEL 正确渲染 Prompt，并继续生成经过 Pydantic 校验的结构化结果；变量错误在调用模型前失败；批处理遵守并发上限；原生 Structured Output 测试继续通过。
 
@@ -174,5 +168,7 @@ export LLM_OUTPUT_PRICE_PER_MILLION="0"
 - Tool 参数严格校验，未知或高风险工具默认拒绝，循环有步骤与预算上限。
 - 指标报告包含模型、prompt、数据集版本和失败样例。
 - 能具体说明框架带来的收益、隐藏的机制和供应商锁定风险。
+
+核心原理、Java 对照、工程取舍与阶段边界见 [学习总结](docs/learning-summary.md)。
 
 **交付物：** 原生版、框架版、测试、Evaluation 报告和对比复盘。详见 [总路线图](../ROADMAP.md)。
