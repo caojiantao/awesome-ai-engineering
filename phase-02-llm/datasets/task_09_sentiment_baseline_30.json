@@ -1,0 +1,156 @@
+{
+  "name": "sentiment-baseline-30",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "positive-001",
+      "input": "客服当天就解决了问题，还主动告诉我怎么避免再次遇到。",
+      "expected": "positive"
+    },
+    {
+      "id": "negative-001",
+      "input": "刚买两天就充不上电，换了一根线也没用。",
+      "expected": "negative"
+    },
+    {
+      "id": "neutral-001",
+      "input": "本次更新将默认保存目录改为用户的文档文件夹。",
+      "expected": "neutral"
+    },
+    {
+      "id": "positive-002",
+      "input": "原以为安装会很麻烦，结果十分钟就搞定了，真省心。",
+      "expected": "positive"
+    },
+    {
+      "id": "negative-002",
+      "input": "页面做得挺漂亮，可我最需要的导出功能根本用不了。",
+      "expected": "negative"
+    },
+    {
+      "id": "neutral-002",
+      "input": "订单包含两件商品，分别从两个仓库发货。",
+      "expected": "neutral"
+    },
+    {
+      "id": "positive-003",
+      "input": "外观看着普通，但用起来顺手，续航也比预期好。",
+      "expected": "positive"
+    },
+    {
+      "id": "negative-003",
+      "input": "真够省时间的，点一次保存就让我从头填一遍。",
+      "expected": "negative"
+    },
+    {
+      "id": "neutral-003",
+      "input": "请问这个型号支持外接显示器吗？",
+      "expected": "neutral"
+    },
+    {
+      "id": "positive-004",
+      "input": "这次升级把我最烦的卡顿修好了，终于能流畅使用了。",
+      "expected": "positive"
+    },
+    {
+      "id": "negative-004",
+      "input": "退款申请挂了一周，问了三次都没拿到明确答复。",
+      "expected": "negative"
+    },
+    {
+      "id": "neutral-004",
+      "input": "表格第一列为日期，第二列为当日订单数量。",
+      "expected": "neutral"
+    },
+    {
+      "id": "positive-005",
+      "input": "虽然比预算贵了一点，但做工和体验都值这个价。",
+      "expected": "positive"
+    },
+    {
+      "id": "negative-005",
+      "input": "说是静音，半夜运行时却把我吵醒了两次。",
+      "expected": "negative"
+    },
+    {
+      "id": "neutral-005",
+      "input": "上一个版本使用蓝色图标，这个版本使用灰色图标。",
+      "expected": "neutral"
+    },
+    {
+      "id": "positive-006",
+      "input": "不是那种一眼惊艳的设计，不过越用越喜欢。",
+      "expected": "positive"
+    },
+    {
+      "id": "negative-006",
+      "input": "我没指望功能多丰富，但起码别每次打开都闪退吧。",
+      "expected": "negative"
+    },
+    {
+      "id": "neutral-006",
+      "input": "退款申请目前显示为待审核，请以页面通知为准。",
+      "expected": "neutral"
+    },
+    {
+      "id": "positive-007",
+      "input": "之前担心噪声大，实际开了一晚上也没吵到我。",
+      "expected": "positive"
+    },
+    {
+      "id": "negative-007",
+      "input": "价格确实低，可收到的尺寸不对，退货还得自付运费。",
+      "expected": "negative"
+    },
+    {
+      "id": "neutral-007",
+      "input": "试用期结束后，可在账户设置里选择是否续订。",
+      "expected": "neutral"
+    },
+    {
+      "id": "positive-008",
+      "input": "说明写得很清楚，我第一次操作就成功了。",
+      "expected": "positive"
+    },
+    {
+      "id": "negative-008",
+      "input": "更新以后菜单更难找，原来两步能做完的事现在要翻半天。",
+      "expected": "negative"
+    },
+    {
+      "id": "neutral-008",
+      "input": "设备在接入电源后会亮起绿色指示灯。",
+      "expected": "neutral"
+    },
+    {
+      "id": "positive-009",
+      "input": "没有什么可挑剔的，下次需要还会选这家。",
+      "expected": "positive"
+    },
+    {
+      "id": "negative-009",
+      "input": "客服回复很快，但只复制说明书，问题到现在也没解决。",
+      "expected": "negative"
+    },
+    {
+      "id": "neutral-009",
+      "input": "旧版安装包已从下载页面移除，归档目录仍保留一份。",
+      "expected": "neutral"
+    },
+    {
+      "id": "positive-010",
+      "input": "终于不用每天手动对账了，这个功能帮了我大忙。",
+      "expected": "positive"
+    },
+    {
+      "id": "negative-010",
+      "input": "宣传图和实物差得太远，这次购物体验让我很失望。",
+      "expected": "negative"
+    },
+    {
+      "id": "neutral-010",
+      "input": "如果选择到店取货，需要出示订单编号。",
+      "expected": "neutral"
+    }
+  ]
+}

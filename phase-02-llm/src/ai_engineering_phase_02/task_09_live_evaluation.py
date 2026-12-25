@@ -3,6 +3,8 @@
 import argparse
 import asyncio
 import os
+import sys
+import time
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
@@ -63,6 +65,7 @@ async def run_live_evaluation(
     report_path: Path,
     *,
     http_transport: httpx.AsyncBaseTransport | None = None,
+    show_progress: bool = False,
 ) -> EvaluationReport:
     """运行真实评估并写报告；注入 transport 仅用于协议级自动化测试。"""
 
@@ -89,9 +92,30 @@ async def run_live_evaluation(
     ) as transport:
         client = MeasuredTextGenerationClient(transport, pricing)
 
+        total = len(dataset.cases)
+        started = 0
+
+        def progress(message: str) -> None:
+            # 进度走 stderr 并立即刷新，避免重定向时等到整轮结束才看到输出。
+            if show_progress:
+                print(message, file=sys.stderr, flush=True)
+
         async def execute(case: EvaluationCase) -> MeasuredTextResponse:
-            # case ID 与 expected 不发送给模型，避免评估答案泄漏到 Prompt。
-            return await client.generate(prompt, {"text": case.input}, generation)
+            nonlocal started
+            started += 1
+            label = f"[{started}/{total}] {case.case_id}"
+            progress(f"{label} 请求中…")
+            start = time.monotonic()
+            try:
+                # case ID 与 expected 不发送给模型，避免评估答案泄漏到 Prompt。
+                result = await client.generate(prompt, {"text": case.input}, generation)
+            except Exception as exc:
+                # 只显示错误类型，不打印响应体；交由评测器记录失败并继续后续样本。
+                elapsed = time.monotonic() - start
+                progress(f"{label} 请求失败 ({type(exc).__name__}, {elapsed:.2f}s)")
+                raise
+            progress(f"{label} 收到响应 ({time.monotonic() - start:.2f}s)")
+            return result
 
         report = await evaluate(dataset, execute)
 
@@ -105,10 +129,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="运行 Phase 02 真实模型 Evaluation")
     parser.add_argument("--dataset", type=Path, required=True, help="golden dataset JSON")
     parser.add_argument("--report", type=Path, required=True, help="评估报告输出路径")
+    parser.add_argument("--quiet", action="store_true", help="关闭逐条请求进度")
     args = parser.parse_args(argv)
 
     config = LiveEvaluationConfig.from_environment(os.environ)
-    report = asyncio.run(run_live_evaluation(config, args.dataset, args.report))
+    report = asyncio.run(
+        run_live_evaluation(config, args.dataset, args.report, show_progress=not args.quiet)
+    )
     print(
         f"evaluation completed: accuracy={report.exact_match_rate:.2%}, "
         f"cases={report.total_cases}, report={args.report}"

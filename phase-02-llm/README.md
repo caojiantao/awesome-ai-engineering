@@ -46,6 +46,8 @@
 - 区分 HTTP 错误与成功响应结构错误，不把坏响应伪装成空文本。
 - 使用注入的 HTTP transport 验证协议，不需要真实密钥；该测试不等价于真实服务集成测试。
 
+命令默认实时显示每条样本的请求进度、结果和耗时；使用 `--quiet` 可关闭进度，仅保留最终摘要。
+
 **本步验收：** 请求 URL、认证头和 JSON 正确；多段文本按顺序拼接；usage 正确解析；429、非 JSON 和缺字段响应均产生可诊断异常；资源能通过 `async with` 释放。
 
 依据：[OpenAI Text generation guide](https://developers.openai.com/api/docs/guides/text) 与 [Responses API reference](https://developers.openai.com/api/reference/resources/responses/methods/create)。
@@ -57,6 +59,8 @@
 - `response.completed` 是完整性标志；HTTP 200 后意外断流必须报错，不能把部分文本当作完整答案。
 - 将 `error`、`response.failed`、非法 JSON 和非法 delta 转换为可诊断异常。
 
+命令默认实时显示每条样本的请求进度、结果和耗时；使用 `--quiet` 可关闭进度，仅保留最终摘要。
+
 **本步验收：** 测试证明请求开启 streaming、文本按事件增量交付、完成事件正常结束、错误事件可读、缺少完成事件和畸形事件均失败。Mock transport 验证协议状态机，但不等价于真实公网分块行为。
 
 依据：[OpenAI Streaming API responses guide](https://developers.openai.com/api/docs/guides/streaming-responses) 与 [Streaming events reference](https://developers.openai.com/api/reference/resources/responses/streaming-events)。
@@ -67,6 +71,8 @@
 - 客户端仍使用 Pydantic 二次解析，校验范围、额外字段及 schema 之外的业务规则。
 - 将正常完成、明确拒绝、未完整生成、HTTP 错误和模型数据校验失败区分为不同异常。
 - 返回泛型 `StructuredResponse[T]`，让业务层获得静态类型和 token usage，而不是操作未约束字典。
+
+命令默认实时显示每条样本的请求进度、结果和耗时；使用 `--quiet` 可关闭进度，仅保留最终摘要。
 
 **本步验收：** 请求包含严格 schema；合法 JSON 转成指定 Pydantic 类型；越界字段值被拒绝；refusal 与 incomplete 可单独处理。协议测试不证明所选真实模型支持 Structured Outputs，真实集成时仍需核对模型能力。
 
@@ -80,6 +86,8 @@
 - 未注册工具默认拒绝；坏参数、工具异常和超过调用上限分别产生可诊断异常。
 - Tool Calling 只是模型提出调用建议，实际代码执行权始终属于应用。
 
+命令默认实时显示每条样本的请求进度、结果和耗时；使用 `--quiet` 可关闭进度，仅保留最终摘要。
+
 **本步验收：** 测试覆盖 schema、两轮请求、参数解析、结果回传、最终文本、未知工具、非法参数、工具异常和循环上限。本步骤使用可控协议响应，不代表模型工具选择准确率已经得到真实评估。
 
 依据：[OpenAI Function Calling guide](https://developers.openai.com/api/docs/guides/function-calling)。
@@ -90,6 +98,8 @@
 - 遵守 `x-should-retry: false`，限制重试次数与等待上限；不可恢复错误立即返回。
 - 已开始输出的 Streaming 请求不自动重放，避免部分文本重复和额外计费。
 - Tool Calling 同时限制单次工具执行时间、全任务 deadline 和工具调用总数。
+
+命令默认实时显示每条样本的请求进度、结果和耗时；使用 `--quiet` 可关闭进度，仅保留最终摘要。
 
 **本步验收：** 测试覆盖服务端重试延迟、停止重试头、指数退避上限、单工具超时与全任务 deadline。测试注入 sleep，不真实等待，也不声称已验证供应商限流行为。
 
@@ -103,6 +113,8 @@
 - 使用单调时钟测量调用延迟，根据服务端 token usage 和外部价格配置估算成本。
 - 价格不写死在模型客户端中，切换模型或供应商时由调用方提供相应配置。
 
+命令默认实时显示每条样本的请求进度、结果和耗时；使用 `--quiet` 可关闭进度，仅保留最终摘要。
+
 **本步验收：** 测试覆盖 Prompt 渲染与变量错误、生成参数边界、请求 payload、确定性延迟测量，以及输入/输出 token 分开计价。成本是基于调用方价格配置的估算值，不代表供应商最终账单。
 
 ### 任务 07：Golden Dataset 与原生 Evaluation
@@ -113,7 +125,9 @@
 - 报告只允许聚合同一 Prompt 版本和模型的结果，避免产生不可解释的混合指标。
 - 顺序执行 baseline，避免评估程序本身制造限流；后续并发必须配置明确上限。
 
-**本步验收：** 数据集结构和 case ID 可校验；调用失败计入准确率分母并保留错误；百分位、token 与成本聚合正确；报告可写为 UTF-8 JSON。当前示例只验证 Evaluation 机制，尚未调用真实模型，因此没有真实质量结论。
+命令默认实时显示每条样本的请求进度、结果和耗时；使用 `--quiet` 可关闭进度，仅保留最终摘要。
+
+**本步验收：** 数据集结构和 case ID 可校验；调用失败计入准确率分母并保留错误；百分位、token 与成本聚合正确；报告可写为 UTF-8 JSON。本任务用离线样例验证 Evaluation 机制；真实端点评测见任务 09。
 
 ### 任务 08：LangChain 对照重构
 
@@ -123,6 +137,8 @@
 - 只引入 `langchain-core`，当前不需要 `langchain-openai` 或完整 `langchain` 包。
 
 原生实现与 LangChain 在协议透明度、编排、可观测性、依赖成本和锁定风险方面的完整对比，见 [学习总结](docs/learning-summary.md)。
+
+命令默认实时显示每条样本的请求进度、结果和耗时；使用 `--quiet` 可关闭进度，仅保留最终摘要。
 
 **本步验收：** LCEL 正确渲染 Prompt，并继续生成经过 Pydantic 校验的结构化结果；变量错误在调用模型前失败；批处理遵守并发上限；原生 Structured Output 测试继续通过。
 
@@ -146,9 +162,11 @@ export LLM_OUTPUT_PRICE_PER_MILLION="0"
 
 ```bash
 .venv/bin/python -m ai_engineering_phase_02.task_09_live_evaluation \
-  --dataset datasets/task_07_sentiment_golden.json \
-  --report reports/sentiment-baseline.json
+  --dataset datasets/task_09_sentiment_baseline_30.json \
+  --report reports/sentiment-run.json
 ```
+
+命令默认实时显示每条样本的请求进度、结果和耗时；使用 `--quiet` 可关闭进度，仅保留最终摘要。
 
 **本步验收：** 自动化测试验证 dataset、客户端和报告链路，但使用的是 Mock transport；只有使用真实服务运行上述命令后，才能记录真实模型质量、网络延迟和成本结果。
 
@@ -160,7 +178,7 @@ export LLM_OUTPUT_PRICE_PER_MILLION="0"
 - [x] Prompt 版本、生成参数、token、延迟与成本模型
 - [x] Golden dataset 与原生 Evaluation runner
 - [x] LangChain LCEL 对照重构
-- [ ] 使用目标真实模型生成并保存 baseline 报告
+- [x] 使用目标真实模型生成并保存 [baseline 报告](reports/sentiment-baseline.json)
 
 ## 验收标准
 

@@ -1,0 +1,17 @@
+{
+  "dataset_name": "sentiment-baseline-30",
+  "dataset_version": "1.0.0",
+  "prompt_name": "sentiment-classification",
+  "prompt_version": "v1",
+  "model": "gpt-6.2-sol",
+  "total_cases": 30,
+  "successful_cases": 30,
+  "exact_matches": 30,
+  "exact_match_rate": 1.0,
+  "p50_latency_ms": 1841.218665940687,
+  "p95_latency_ms": 3202.4389158468693,
+  "total_input_tokens": 1381,
+  "total_output_tokens": 150,
+  "total_estimated_cost": "0.0017048",
+  "failed_cases": []
+}

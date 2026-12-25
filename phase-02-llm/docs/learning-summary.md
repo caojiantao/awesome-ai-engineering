@@ -109,12 +109,22 @@ PromptTemplate | RunnableLambda | StructuredResponse
 - 先原生后框架：任务 01–07 手写核心机制，任务 08 才引入 `langchain-core`。
 - 使用组合而非客户端继承：不同能力共享 transport，但保留独立、短小的学习模块。
 - 自动化测试注入 HTTP transport、时钟、sleep 和随机数，使错误、延迟和重试可以确定性验证。
-- 真实 Evaluation 入口不读取或保存密钥，报告只包含复现实验所需的非敏感元数据。
+- 真实 Evaluation 入口从环境变量读取 API Key，用于请求鉴权，不把密钥写入报告。
+
+## 真实模型评测基线
+
+使用 [`sentiment-baseline-30` v1.0.0](../datasets/task_09_sentiment_baseline_30.json)、`sentiment-classification` v1 和模型标识 `gpt-6.2-sol`。真实评测使用普通文本输出和提示词约束，不向模型发送标准答案。
+
+| 记录 | 成功 / 匹配 | P50 / P95 | 输入 / 输出 token | 估算成本 |
+| --- | --- | --- | --- | --- |
+| [仓库留档报告](../reports/sentiment-baseline.json) | 30/30 · 30/30 | 1.84 s / 3.20 s | 1,381 / 150 | $0.0017048 |
+| 另一次手动反馈的结果 | 30/30 · 30/30 | 1.98 s / 11.36 s | 28,648 / 150 | $0.0235184 |
+
+两份记录的延迟与输入用量不同，不合并统计；差异原因未核实。估算采用输入 $0.8、输出 $4（USD / 百万 token），不区分缓存计费，实际费用以服务商账单为准。30/30 只说明这组标签样本全部匹配，不能推出生产准确率或延迟承诺。
 
 ## 已知边界
 
-- 当前 golden dataset 只有三个教学样例，不能代表生产任务覆盖度。
-- 尚未使用目标真实模型生成 baseline 报告，因此没有真实准确率、延迟和费用结论。
+- 任务 07 的 3 条样本用于教学和冒烟；任务 09 的 30 条样本用于初始基线，不能代表生产任务覆盖度。
 - Streaming 测试验证了 SSE 状态机，但没有覆盖真实公网分块、代理缓冲和连接中断行为。
 - Tool Calling 测试验证了执行循环，不代表模型的工具选择和参数生成准确率已经达标。
 - 当前 LangChain 示例只覆盖 LCEL 核心抽象，没有为了使用框架而引入完整生态。
@@ -122,4 +132,4 @@ PromptTemplate | RunnableLambda | StructuredResponse
 
 ## 验收结论
 
-Phase 02 已形成从原生调用、Streaming、Structured Output、Function Calling、可靠性，到 Prompt 版本、Evaluation 和 LangChain 对照的完整机制闭环。代码与 Mock 测试已经验收；在进入 Phase 03 前，真实模型 baseline 是一项独立的环境验证任务，不能由单元测试替代。
+Phase 02 已形成从原生调用、Streaming、Structured Output、Function Calling、可靠性，到 Prompt 版本、Evaluation 和 LangChain 对照的完整机制闭环。代码与 Mock 测试已验收，真实端点的文本生成与评测链路也已通过基线验证。Phase 02 至此收尾；真实评测不覆盖 Streaming、Structured Output 或 Tool Calling 的线上兼容性。
