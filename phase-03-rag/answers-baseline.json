@@ -1,0 +1,78 @@
+{
+  "dataset_version": "1.0.0",
+  "total": 5,
+  "passed": 4,
+  "errors": 0,
+  "pass_rate": 0.8,
+  "cases": [
+    {
+      "id": "reset-password",
+      "expects_abstention": false,
+      "missing_terms": [
+        "重置密码"
+      ],
+      "missing_sources": [],
+      "status": "fail",
+      "answer": "忘记密码时，可通过注册邮箱重置。重置链接的有效期为30分钟。",
+      "sources": [
+        {
+          "document_id": "account.txt",
+          "line": 1,
+          "text": "账号密码遗忘时，可通过注册邮箱重置密码。"
+        },
+        {
+          "document_id": "account.txt",
+          "line": 2,
+          "text": "重置链接的有效期为三十分钟。"
+        }
+      ]
+    },
+    {
+      "id": "reset-expiry",
+      "expects_abstention": false,
+      "missing_terms": [],
+      "missing_sources": [],
+      "status": "pass",
+      "answer": "重置链接的有效期为三十分钟。",
+      "sources": [
+        {
+          "document_id": "account.txt",
+          "line": 2,
+          "text": "重置链接的有效期为三十分钟。"
+        }
+      ]
+    },
+    {
+      "id": "expense-documents",
+      "expects_abstention": false,
+      "missing_terms": [],
+      "missing_sources": [],
+      "status": "pass",
+      "answer": "报销申请须附电子发票和行程单。",
+      "sources": [
+        {
+          "document_id": "travel.txt",
+          "line": 2,
+          "text": "报销申请须附电子发票和行程单。"
+        }
+      ]
+    },
+    {
+      "id": "old-device-logout",
+      "expects_abstention": true,
+      "status": "pass",
+      "answer": null,
+      "sources": []
+    },
+    {
+      "id": "meeting-room-fee",
+      "expects_abstention": true,
+      "status": "pass",
+      "answer": null,
+      "sources": []
+    }
+  ],
+  "model": "gpt-6.2-sol",
+  "embedding_model": "BAAI/bge-small-zh-v1.5",
+  "k": 3
+}

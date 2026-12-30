@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-engineering-phase-03"
+version = "0.1.0"
+description = "Phase 03 native RAG exercises"
+requires-python = ">=3.12"
+dependencies = ["httpx>=0.28,<1"]
+
+[project.optional-dependencies]
+local = ["sentence-transformers"]
+dev = ["pytest>=8.0", "mypy>=1.15", "ruff>=0.11"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]

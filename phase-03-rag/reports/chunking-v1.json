@@ -1,0 +1,42 @@
+{
+  "embedding_model": "BAAI/bge-small-zh-v1.5",
+  "k": 3,
+  "max_chars": 50,
+  "overlap_chars": 8,
+  "window": {
+    "chunk_count": 3,
+    "indexed_chars": 133,
+    "recall_at_k": 1,
+    "mrr_at_k": 1.0,
+    "cases": [
+      {
+        "id": "reset-link",
+        "evidence_in_index": true,
+        "first_evidence_rank": 1
+      },
+      {
+        "id": "travel-deadline",
+        "evidence_in_index": true,
+        "first_evidence_rank": 1
+      }
+    ]
+  },
+  "recursive": {
+    "chunk_count": 3,
+    "indexed_chars": 135,
+    "recall_at_k": 1,
+    "mrr_at_k": 1.0,
+    "cases": [
+      {
+        "id": "reset-link",
+        "evidence_in_index": true,
+        "first_evidence_rank": 1
+      },
+      {
+        "id": "travel-deadline",
+        "evidence_in_index": true,
+        "first_evidence_rank": 1
+      }
+    ]
+  }
+}

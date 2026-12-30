@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {"id": "travel", "query": "差旅报销需要哪些材料？", "relevant_documents": ["travel.txt"]},
+    {"id": "account", "query": "重置密码的链接多久失效？", "relevant_documents": ["account.txt"]},
+    {"id": "meeting", "query": "会议室预约时间上限是多久？", "relevant_documents": ["meeting.txt"]},
+    {"id": "paraphrase", "query": "忘了口令怎么办？", "relevant_documents": ["account.txt"]}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {"id":"public-password","query":"忘了口令怎么办？","allowed_sources":["account.txt","travel.txt","meeting.txt"],"expected_sources":["account.txt"],"forbidden_sources":["hr-private.txt"]},
+    {"id":"restricted-hr","query":"员工紧急联系人是谁？","allowed_sources":["hr-private.txt"],"expected_sources":["hr-private.txt"],"forbidden_sources":["account.txt","travel.txt","meeting.txt"]},
+    {"id":"public-cannot-see-hr","query":"员工紧急联系人是谁？","allowed_sources":["account.txt","travel.txt","meeting.txt"],"expected_sources":[],"forbidden_sources":["hr-private.txt"]}
+  ]
+}

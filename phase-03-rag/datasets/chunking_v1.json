@@ -1,0 +1,4 @@
+[
+  {"id": "reset-link", "question": "重置链接多久失效？", "source": "handbook.txt", "evidence": "邮件中的重置链接有效期为三十分钟"},
+  {"id": "travel-deadline", "question": "出差回来多久内要提交报销？", "source": "handbook.txt", "evidence": "请在十个工作日内提交报销"}
+]

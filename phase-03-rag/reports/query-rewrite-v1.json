@@ -1,0 +1,167 @@
+{
+  "embedding_model": "BAAI/bge-small-zh-v1.5",
+  "baseline": {
+    "dataset_version": "1.0.0",
+    "k": 3,
+    "answerable_cases": 3,
+    "unanswerable_cases_excluded": 2,
+    "evidence_recall_at_k": 1.0,
+    "mrr_at_k": 1.0,
+    "retrieval_p95_ms": 4.863499663770199,
+    "cases": [
+      {
+        "id": "reset-password",
+        "has_required_evidence": true,
+        "first_relevant_rank": 1,
+        "retrieved_sources": [
+          [
+            "account.txt",
+            1
+          ],
+          [
+            "travel.txt",
+            1
+          ],
+          [
+            "account.txt",
+            2
+          ]
+        ],
+        "evidence_recall_at_k": 1.0,
+        "latency_ms": 4.863499663770199
+      },
+      {
+        "id": "reset-expiry",
+        "has_required_evidence": true,
+        "first_relevant_rank": 1,
+        "retrieved_sources": [
+          [
+            "account.txt",
+            2
+          ],
+          [
+            "meeting.txt",
+            1
+          ],
+          [
+            "travel.txt",
+            1
+          ]
+        ],
+        "evidence_recall_at_k": 1.0,
+        "latency_ms": 3.8544172421097755
+      },
+      {
+        "id": "expense-documents",
+        "has_required_evidence": true,
+        "first_relevant_rank": 1,
+        "retrieved_sources": [
+          [
+            "travel.txt",
+            2
+          ],
+          [
+            "travel.txt",
+            1
+          ],
+          [
+            "account.txt",
+            1
+          ]
+        ],
+        "evidence_recall_at_k": 1.0,
+        "latency_ms": 4.1943746618926525
+      },
+      {
+        "id": "old-device-logout",
+        "has_required_evidence": false
+      },
+      {
+        "id": "meeting-room-fee",
+        "has_required_evidence": false
+      }
+    ]
+  },
+  "rule_rewrite_rrf": {
+    "dataset_version": "1.0.0",
+    "k": 3,
+    "answerable_cases": 3,
+    "unanswerable_cases_excluded": 2,
+    "evidence_recall_at_k": 1.0,
+    "mrr_at_k": 1.0,
+    "retrieval_p95_ms": 5.847000051289797,
+    "cases": [
+      {
+        "id": "reset-password",
+        "has_required_evidence": true,
+        "first_relevant_rank": 1,
+        "retrieved_sources": [
+          [
+            "account.txt",
+            1
+          ],
+          [
+            "account.txt",
+            2
+          ],
+          [
+            "travel.txt",
+            1
+          ]
+        ],
+        "evidence_recall_at_k": 1.0,
+        "latency_ms": 5.847000051289797
+      },
+      {
+        "id": "reset-expiry",
+        "has_required_evidence": true,
+        "first_relevant_rank": 1,
+        "retrieved_sources": [
+          [
+            "account.txt",
+            2
+          ],
+          [
+            "meeting.txt",
+            1
+          ],
+          [
+            "travel.txt",
+            1
+          ]
+        ],
+        "evidence_recall_at_k": 1.0,
+        "latency_ms": 3.4783328883349895
+      },
+      {
+        "id": "expense-documents",
+        "has_required_evidence": true,
+        "first_relevant_rank": 1,
+        "retrieved_sources": [
+          [
+            "travel.txt",
+            2
+          ],
+          [
+            "travel.txt",
+            1
+          ],
+          [
+            "account.txt",
+            1
+          ]
+        ],
+        "evidence_recall_at_k": 1.0,
+        "latency_ms": 3.2709166407585144
+      },
+      {
+        "id": "old-device-logout",
+        "has_required_evidence": false
+      },
+      {
+        "id": "meeting-room-fee",
+        "has_required_evidence": false
+      }
+    ]
+  }
+}

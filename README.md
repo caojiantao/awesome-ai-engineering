@@ -39,10 +39,10 @@
 2. 每项实践先写需求、验收标准和 Evaluation baseline，再编码。
 3. 核心机制先用原生能力实现，记录设计取舍，再引入框架重构对比。
 4. 每步都保留测试、指标和复盘证据；不能验证的结论明确标注。
-5. 各实践项目在启动时独立创建 `pyproject.toml`、`src/` 和 `tests/`，不共享全局环境。
+5. 各实践项目在启动时独立创建 `pyproject.toml`、`src/` 和 `tests/`，不共享全局环境。各阶段应能独立安装、运行和测试，默认不跨阶段导入或安装其他阶段。
 
 开始前建议阅读 [学习指南](docs/learning-guide.md)、[架构演进](docs/architecture.md)与[术语表](docs/glossary.md)。
 
 ## 当前范围
 
-Phase 01 已完成异步 FastAPI 工程练习；Phase 02 已完成 LLM 工程练习与[真实模型评测基线](phase-02-llm/docs/learning-summary.md#真实模型评测基线)。Phase 03–06 目前保留学习路线和验收标准，尚未实现。
+Phase 01 已完成异步 FastAPI 工程练习；Phase 02 已完成 LLM 工程练习与[真实模型评测基线](phase-02-llm/docs/learning-summary.md#真实模型评测基线)。Phase 03 已启动离线词法检索基线；Phase 04–06 尚未实现。

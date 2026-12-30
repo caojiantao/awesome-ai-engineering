@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {"id": "reset-password", "question": "忘了口令怎么办？", "required_terms": ["注册邮箱", "重置密码"], "required_sources": [["account.txt", 1]]},
+    {"id": "reset-expiry", "question": "重置链接的有效期是三十分钟还是两小时？", "required_terms": ["三十分钟"], "required_sources": [["account.txt", 2]]},
+    {"id": "expense-documents", "question": "报销申请需要附哪些材料？", "required_terms": ["电子发票", "行程单"], "required_sources": [["travel.txt", 2]]},
+    {"id": "old-device-logout", "question": "重置密码后，旧设备会自动退出吗？", "required_terms": [], "required_sources": []},
+    {"id": "meeting-room-fee", "question": "预约会议室要交多少钱？", "required_terms": [], "required_sources": []}
+  ]
+}
