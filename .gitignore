@@ -20,3 +20,7 @@ dist/
 .idea/
 .vscode/
 .DS_Store
+
+# draw.io 编辑器生成的备份和临时文件
+*.drawio.bkp
+*.drawio.dtmp
